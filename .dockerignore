@@ -1,0 +1,21 @@
+# Kontekst budowania — wykluczamy to, co niepotrzebne do kompilacji,
+# aby przyspieszyć build i zmniejszyć kontekst.
+.git
+.gitignore
+bin/
+*.exe
+pralka_state.json
+*.tmp
+
+# Duże pliki dokumentacji źródłowej (nieużywane przy kompilacji)
+*.pdf
+
+# Pliki IDE / systemowe
+.idea/
+.vscode/
+.DS_Store
+
+# Pliki Dockera (nie są potrzebne wewnątrz obrazu)
+Dockerfile
+docker-compose.yml
+.dockerignore

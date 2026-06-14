@@ -1,0 +1,25 @@
+# Uruchomienie: docker compose up --build
+# Web GUI: http://localhost:8080 | protokół TCP: localhost:9000
+services:
+  server:
+    build: .
+    image: pralka:latest
+    container_name: pralka-server
+    ports:
+      - "8080:8080" # Web GUI (HTTP)
+      - "9000:9000" # protokół TCP
+    volumes:
+      - pralka-data:/data # trwała migawka stanu
+    restart: unless-stopped
+
+  # Demonstrator klienta TCP. Nie startuje przy `docker compose up` (profil
+  # "tools"). Uruchomienie: docker compose run --rm client
+  client:
+    image: pralka:latest
+    depends_on:
+      - server
+    profiles: ["tools"]
+    command: ["client", "-addr", "server:9000", "-clients", "5"]
+
+volumes:
+  pralka-data:

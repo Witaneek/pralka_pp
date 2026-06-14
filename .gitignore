@@ -1,0 +1,12 @@
+# Artefakty kompilacji
+/bin/
+*.exe
+
+# Migawka stanu (generowana w czasie działania)
+pralka_state.json
+*.tmp
+
+# Pliki IDE / systemowe
+.idea/
+.vscode/
+.DS_Store

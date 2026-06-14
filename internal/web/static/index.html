@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pralka++ · rezerwacja pralni akademika</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='86'>🧺</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-drum" aria-hidden="true"><span></span></span>
+      <span class="brand-name">Pralka<span class="brand-plus">++</span></span>
+    </a>
+    <div id="userBox" class="userbox hidden">
+      <span id="userLabel" class="userlabel"></span>
+      <button id="logoutBtn" class="btn btn-ghost">Wyloguj</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ============ EKRAN LOGOWANIA / REJESTRACJI ============ -->
+    <section id="authView" class="auth-wrap">
+      <div class="auth-hero">
+        <div class="drum" aria-hidden="true">
+          <span class="drum-door">
+            <span class="drum-tub"><i></i><i></i><i></i></span>
+          </span>
+        </div>
+        <h1 class="auth-title">Pralnia<br />bez kolejek</h1>
+        <p class="auth-sub">Rezerwuj pralki i suszarki w akademiku — koniec z karteczkami
+          na drzwiach i sporami o terminy.</p>
+        <ul class="auth-points">
+          <li>Podgląd dostępności na żywo</li>
+          <li>Automatyczna kontrola kolizji</li>
+          <li>Sprawiedliwe limity rezerwacji</li>
+        </ul>
+      </div>
+
+      <div class="card auth-card">
+        <div class="seg" role="tablist">
+          <button class="seg-btn active" data-auth-tab="login">Logowanie</button>
+          <button class="seg-btn" data-auth-tab="register">Rejestracja</button>
+        </div>
+
+        <form id="loginForm" class="form">
+          <label>E-mail<input type="email" name="email" required placeholder="jan@student.pl" /></label>
+          <label>Hasło<input type="password" name="password" required placeholder="••••••••" /></label>
+          <button class="btn btn-primary btn-block" type="submit">Zaloguj się</button>
+          <p class="hint">Konto demo: <code>admin@pralka.local</code> / <code>admin123</code></p>
+        </form>
+
+        <form id="registerForm" class="form hidden">
+          <label>Imię i nazwisko<input type="text" name="name" required placeholder="Jan Kowalski" /></label>
+          <label>E-mail<input type="email" name="email" required placeholder="jan@student.pl" /></label>
+          <label>Hasło (min. 6 znaków)<input type="password" name="password" required minlength="6" /></label>
+          <button class="btn btn-primary btn-block" type="submit">Załóż konto</button>
+        </form>
+
+        <p id="authMsg" class="msg"></p>
+      </div>
+    </section>
+
+    <!-- ============ EKRAN APLIKACJI ============ -->
+    <section id="appView" class="hidden">
+      <nav class="seg seg-nav">
+        <button class="seg-btn active" data-tab="reserve">Dostępność i rezerwacja</button>
+        <button class="seg-btn" data-tab="mine">Moje rezerwacje</button>
+        <button class="seg-btn admin-only hidden" data-tab="admin">Panel administratora</button>
+      </nav>
+
+      <!-- Dostępność + rezerwacja -->
+      <div id="tab-reserve" class="tabpanel">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h2>Urządzenia</h2><span class="card-tag tag-live">na żywo</span>
+            </div>
+            <div id="deviceList" class="device-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Nowa rezerwacja</h2></div>
+            <form id="reservationForm" class="form">
+              <label>Urządzenie<select name="deviceId" required></select></label>
+              <label>Program<select name="programId"></select></label>
+              <div class="form-row">
+                <label>Od<input type="datetime-local" name="from" required /></label>
+                <label>Do<input type="datetime-local" name="to" required /></label>
+              </div>
+              <button class="btn btn-primary btn-block" type="submit">Zarezerwuj urządzenie</button>
+              <p id="reserveMsg" class="msg"></p>
+            </form>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Harmonogram</h2><span class="card-tag tag-live">aktywne i zaplanowane</span>
+          </div>
+          <div id="scheduleList" class="table-wrap"></div>
+        </div>
+        <div class="card history-card">
+          <details class="history">
+            <summary class="history-summary">
+              <span class="chevron" aria-hidden="true"></span>
+              <span class="history-title">Historia rezerwacji</span>
+              <span id="historyCount" class="history-count"></span>
+            </summary>
+            <div id="historyList" class="table-wrap"></div>
+          </details>
+        </div>
+      </div>
+
+      <!-- Moje rezerwacje -->
+      <div id="tab-mine" class="tabpanel hidden">
+        <div class="card">
+          <div class="card-head"><h2>Moje rezerwacje</h2></div>
+          <div id="myReservations" class="table-wrap"></div>
+        </div>
+      </div>
+
+      <!-- Panel administratora -->
+      <div id="tab-admin" class="tabpanel hidden">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-head"><h2>Urządzenia</h2></div>
+            <form id="addDeviceForm" class="form form-inline">
+              <label>Typ<select name="type">
+                  <option value="washer">Pralka</option>
+                  <option value="dryer">Suszarka</option>
+                </select></label>
+              <label>Status<select name="status">
+                  <option value="available">Dostępne</option>
+                  <option value="unavailable">Niedostępne</option>
+                </select></label>
+              <button class="btn btn-primary" type="submit">Dodaj</button>
+            </form>
+            <p id="addDeviceMsg" class="msg"></p>
+            <div id="adminDevices" class="device-list admin-devices"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>Użytkownicy</h2><span class="card-tag tag-amber">role</span>
+            </div>
+            <div id="adminUsers" class="table-wrap"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Wszystkie rezerwacje</h2></div>
+          <div id="adminReservations" class="table-wrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Pralka<span class="brand-plus">++</span> · system zarządzania kolejką do pralek</footer>
+  <script src="/app.js"></script>
+</body>
+
+</html>
