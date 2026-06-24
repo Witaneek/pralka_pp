@@ -1,12 +1,11 @@
 # Pralka++ - system zarządzania kolejką do pralek
 
 Aplikacja klient–serwer do rezerwacji pralek i suszarek w akademiku, napisana w **Go**.
-Projekt łączy dwa interfejsy działające na jednym, współdzielonym i zsynchronizowanym
-magazynie danych:
+Projekt udostępnia dwa interfejsy, serwer TCP oraz Web GUI, działające na wspólnym, zsynchronizowanym magazynie danych:
 
 1. **Serwer TCP** realizujący protokół wymagany w zadaniu projektowym (handshake
    `OK`/`REFUSED`, limit `MAX_CLIENTS`, wielowątkowa obsługa klientów, serializacja
-   kolekcji obiektów oraz celowe wywołanie błędu rzutowania po stronie klienta).
+   kolekcji obiektów oraz kontrolowany scenariusz błędu rzutowania po stronie klienta).
 2. **Serwer HTTP z interfejsem graficznym (Web GUI)** udostępniający funkcje systemu
    Pralka++: rejestrację/logowanie, podgląd dostępności urządzeń, tworzenie i
    anulowanie rezerwacji oraz panel administratora (zarządzanie urządzeniami i
@@ -298,13 +297,13 @@ Każda klasa ma co najmniej dwa pola oraz metody: konstruktor (`NewX`), `String(
 ## Deklaracja użycia sztucznej inteligencji
 
 Użycie sztucznej inteligencji Claude Opus 4.8. 
-- Napisanie README.md 
-- Frontend Web GUI
-- Sprawdzanie poprawności kodu i ewentualne poprawki
-- Wsparcie w pracach nudnych i żmudnych - pisanie i uruchamianie testów :)
+- wsparcie przy tworzeniu dokumentacji (README.md)
+- pomoc przy implementacji frontendowej Web GUI
+- analiza i weryfikacja poprawności kodu
+- wsparcie w pracach nudnych i żmudnych - pisanie i uruchamianie testów :)
 
 ## Wsparcie zewnętrzne 
 - Partner Agnieszki Witan: 
   - budowanie i uruchamianie za pomocą Dockera
-  - Konsultacje merytoryczne
-  - Weryfikacja kodu i rozwiązania 
+  - konsultacje merytoryczne
+  - weryfikacja kodu i rozwiązania 
